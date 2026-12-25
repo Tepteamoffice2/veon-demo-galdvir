@@ -1,0 +1,40 @@
+---
+import FutureLink from "./FutureLink.astro";
+import LevelImage from "./LevelImage.astro";
+import { budgetOf, stageOf, tel, type Project } from "../data/site";
+interface Props { project: Project; }
+const { project: p } = Astro.props;
+const state = p.ready === null ? "Готовність уточнюйте." : p.ready >= 100 ? "Збудовано." : `Готовність ${p.ready} %.`;
+const alt = `${p.photo ? "Фото" : "Візуалізація"}: ${p.name}, ${p.place}. ${state}`;
+---
+<li class="card" data-card data-city={p.city} data-stage={stageOf(p)} data-budget={budgetOf(p)}>
+  <LevelImage class="card__pic" name={`card-${p.id}`} widths={[120, 240, 340, 680]} sizes="(max-width: 699px) 170px, (max-width: 1099px) 31vw, 322px" w={322} h={380} ready={p.ready} alt={alt} rise="scroll" />
+  <div class="card__text">
+    <h3><FutureLink id={p.id} tap={false}>{p.name}</FutureLink></h3>
+    <p>{p.place}</p>
+    <p class="price"><span class="display nowrap">{p.price}</span>{p.priceNote && <small>{p.priceNote}</small>}</p>
+    <p>{p.term}</p>
+    <a class="tel" href={tel(p.phone)} aria-label={`${p.phone}, ${p.name}`}>{p.phone}</a>
+  </div>
+</li>
+
+<style>
+  .card { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: var(--space-4); }
+  .card :global(.card__pic) { min-height: 140px; height: 100%; }
+  .card :global(.card__pic img) { position: absolute; inset: 0; }
+  .card__text { line-height: 1.35; }
+  .price { margin-top: var(--space-1); }
+  .price .display { display: block; font-variant-numeric: lining-nums tabular-nums; font-size: 18px; line-height: 1.25; }
+  .price small { display: block; font-size: var(--text-small); }
+  .tel { margin-bottom: calc(-1 * var(--space-2)); }
+  @media (hover: hover) { .card:hover { --force: 100; } }
+  .card:has(:focus-visible) { --force: 100; }
+  @media (min-width: 700px) {
+    .card { display: block; }
+    .card :global(.card__pic) { height: auto; aspect-ratio: 322 / 380; }
+    .card__text { padding-top: var(--space-4); line-height: 1.5; }
+    .price { margin-top: var(--space-2); }
+    .price .display { font-size: 24px; }
+    .tel { margin-bottom: 0; }
+  }
+</style>

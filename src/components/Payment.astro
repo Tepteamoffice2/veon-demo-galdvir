@@ -1,0 +1,68 @@
+---
+import { PHONES, tel } from "../data/site";
+---
+<section id="payment" class="block" data-rec="UX-R-06" aria-labelledby="payment-h">
+  <div class="container grid">
+    <h2 id="payment-h">Skelya Residence: <span class="phrase">як можна заплатити</span></h2>
+    <div class="body">
+      <div class="toggle needs-js" role="group" aria-label="Спосіб оплати">
+        <button type="button" data-pay="parts" aria-pressed="true" aria-controls="pay-parts">Частинами</button>
+        <button type="button" data-pay="full" aria-pressed="false" aria-controls="pay-full">Уся сума одразу</button>
+      </div>
+      <div class="way" id="pay-parts">
+        <h3>Частинами</h3>
+        <p class="price display">від $1700/м²</p>
+        <div class="strip"><p class="strip__in">Перший внесок <span class="nowrap">50 %</span></p><p class="strip__rest">Решта до <span class="nowrap">12 місяців</span></p></div>
+      </div>
+      <div class="way" id="pay-full">
+        <h3>Уся сума одразу</h3>
+        <p class="price display">від $1600/м²</p>
+        <div class="strip"><p class="strip__in">100 % одразу</p></div>
+      </div>
+      <dl class="extra">
+        <div><dt>Паркомісце</dt><dd class="display">$16 000</dd></div>
+        <div><dt>Гараж</dt><dd class="display">$22 000</dd></div>
+      </dl>
+      <p class="note">Ці умови стосуються лише Skelya Residence. Для інших проєктів уточнюйте у відділі продажу свого міста.</p>
+      <a class="btn" href={tel(PHONES.general)}>{PHONES.general}</a>
+    </div>
+  </div>
+</section>
+<script>
+  // Before paint of the block: one variant at a time once the switch works.
+  const ways = { parts: document.getElementById("pay-parts")!, full: document.getElementById("pay-full")! };
+  const buttons = document.querySelectorAll<HTMLButtonElement>("[data-pay]");
+  ways.full.hidden = true;
+  buttons.forEach((b) => b.addEventListener("click", () => {
+    buttons.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    ways.parts.hidden = b.dataset.pay !== "parts";
+    ways.full.hidden = b.dataset.pay !== "full";
+  }));
+</script>
+
+<style>
+  .grid { display: grid; gap: var(--space-6); }
+  .toggle { display: inline-grid; grid-template-columns: auto auto; border: 2px solid var(--color-text); border-radius: var(--radius); margin-bottom: var(--space-6); }
+  .toggle button { min-height: var(--tap); padding: 0 var(--space-4); border: 0; background: transparent; font-weight: 600; font-size: var(--text-small); white-space: nowrap; }
+  .toggle button[aria-pressed="true"] { background: var(--color-text); color: var(--color-bg); }
+  @media (hover: hover) { .toggle button[aria-pressed="false"]:hover { text-decoration: underline; text-underline-offset: 5px; } }
+  .way { animation: fade-in var(--dur-swap) var(--ease-out); }
+  .way + .way { margin-top: var(--space-6); }
+  :global(.js) .way + .way { margin-top: 0; }
+  :global(.js) .way h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .price { font-size: var(--text-row); line-height: 1; white-space: nowrap; }
+  .way h3 + .price { margin-top: var(--space-2); }
+  .strip { display: flex; min-height: 88px; margin-top: var(--space-6); }
+  .strip p { flex: 1 1 0; display: flex; flex-wrap: wrap; align-content: center; column-gap: .3em; padding: var(--space-3) var(--space-4); font-size: var(--text-small); font-weight: 600; line-height: 1.35; }
+  .strip__in { background: var(--color-accent); }
+  .strip__rest { background: var(--color-surface); border: 1px solid var(--color-line); }
+  .extra { display: grid; grid-template-columns: auto auto; justify-content: start; gap: var(--space-7); margin-top: var(--space-6); }
+  .extra dd { font-size: 34px; line-height: 1.15; white-space: nowrap; }
+  .note { margin-block: var(--space-6) var(--space-5); max-width: 60ch; }
+  @media (min-width: 700px) { .strip { min-height: 96px; } .strip p { padding-inline: var(--space-5); font-size: 17px; } .extra { gap: var(--space-9); } .toggle button { padding-inline: var(--space-5); font-size: 16px; } }
+  @media (min-width: 1100px) {
+    .grid { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 var(--space-5); }
+    h2 { grid-column: span 5; }
+    .body { grid-column: span 7; }
+  }
+</style>

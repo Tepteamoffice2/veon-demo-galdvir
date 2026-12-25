@@ -1,0 +1,52 @@
+---
+import { OFFICES, PHONES, mapUrl, tel } from "../data/site";
+---
+<section id="contacts" class="contacts" data-rec="UX-R-05,S-R010,SEO-R008" aria-labelledby="contacts-h">
+  <div class="container">
+    <div class="head">
+      <h2 id="contacts-h">Відділи продажу</h2>
+      <div>
+        <p>Загальний номер. The One Hill, Skelya Residence</p>
+        <a class="big display" href={tel(PHONES.general)}>{PHONES.general}</a>
+      </div>
+    </div>
+    <ul class="offices">
+      {OFFICES.map((o) => (
+        <li>
+          <h3>{o.city}{o.note && <span class="visually-hidden">, {o.note}</span>}</h3>
+          <p>{o.note ? `Головний офіс. ${o.projects}` : o.projects}</p>
+          <a class="big display" href={tel(o.phone)}>{o.phone}</a>
+          <a class="link" href={mapUrl(o.map)} target="_blank" rel="noopener">{o.address}<span class="visually-hidden">, {o.city}, на карті (відкриється в новій вкладці)</span></a>
+          <a class="link mail" href={`mailto:${o.email}`}><span>{o.email.split("@")[0]}@<wbr />{o.email.split("@")[1]}</span></a>
+          {o.social && <a class="link" href={o.social.url} target="_blank" rel="noopener">{o.social.label}<span class="visually-hidden"> (відкриється в новій вкладці)</span></a>}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .contacts { padding-top: var(--block); background: var(--color-accent); }
+  .head { display: grid; gap: var(--space-5); }
+  .head p { font-size: var(--text-small); line-height: 1.35; }
+  .big { display: flex; align-items: center; min-height: 48px; width: fit-content; font-size: var(--text-num); line-height: 1.15; white-space: nowrap; text-decoration: none; }
+  .head .big { font-size: 30px; }
+  @media (hover: hover) { .big:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; } }
+  .offices { display: grid; gap: var(--space-7); margin-top: var(--space-7); }
+  .offices li { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; justify-items: start; padding-top: 20px; border-top: 2px solid var(--color-text); }
+  .offices h3 { font-size: 26px; }
+  .offices p { margin-top: var(--space-1); font-size: var(--text-small); line-height: 1.35; }
+  .offices .big { margin-block: var(--space-2); }
+  .offices .link { font-size: var(--text-small); }
+  .mail { overflow-wrap: anywhere; }
+  @media (min-width: 700px) {
+    .head { grid-template-columns: 1fr auto; align-items: end; }
+    .head .big { font-size: 34px; }
+    .offices { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-7) var(--space-5); margin-top: var(--space-8); }
+  }
+  @media (min-width: 1100px) {
+    .offices { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .offices li { grid-template-rows: auto 44px; }
+    .offices .big { font-size: clamp(23px, 1.95vw, 28px); }
+  }
+</style>

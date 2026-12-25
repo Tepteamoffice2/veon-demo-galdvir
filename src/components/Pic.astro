@@ -1,0 +1,19 @@
+---
+// AVIF + WebP picture from public/img. `mobile` swaps in another crop below its breakpoint.
+interface Crop { name: string; widths: number[]; sizes: string; }
+interface Props extends Crop {
+  w: number; h: number; alt: string;
+  mobile?: Crop & { media: string };
+  loading?: "lazy" | "eager";
+  priority?: "low" | "auto";
+  class?: string;
+}
+const { name, widths, sizes, w, h, alt, mobile, loading = "lazy", priority, class: cls } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const set = (n: string, ws: number[], ext: string) => ws.map((x) => `${base}img/${n}-${x}.${ext} ${x}w`).join(", ");
+---
+<picture>
+  {mobile && ["avif", "webp"].map((e) => <source media={mobile.media} type={`image/${e}`} srcset={set(mobile.name, mobile.widths, e)} sizes={mobile.sizes} />)}
+  <source type="image/avif" srcset={set(name, widths, "avif")} sizes={sizes} />
+  <img class={cls} src={`${base}img/${name}-${widths[Math.min(1, widths.length - 1)]}.webp`} srcset={set(name, widths, "webp")} sizes={sizes} width={w} height={h} alt={alt} loading={loading} decoding="async" fetchpriority={priority} />
+</picture>

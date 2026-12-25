@@ -1,0 +1,27 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { COMMERCE_CITIES, PHONES, tel } from "../data/site";
+---
+<section id="commerce" class="commerce on-dark" data-rec="UX-R-08" aria-labelledby="commerce-h">
+  <div class="container grid">
+    <div>
+      <h2 id="commerce-h">Приміщення для бізнесу</h2>
+      <p>Каталог охоплює шість міст. Назвіть місто й потрібну площу, відділ продажу підкаже варіанти.</p>
+      <div class="actions"><a class="btn btn--sand" href={tel(PHONES.general)}>{PHONES.general}</a><FutureLink id="commerce">Каталог приміщень</FutureLink></div>
+    </div>
+    <ul class="display">{COMMERCE_CITIES.map((c) => <li>{c}</li>)}</ul>
+  </div>
+</section>
+
+<style>
+  .commerce { padding-block: var(--block-tight); background: var(--color-text); color: var(--color-bg); }
+  .grid { display: grid; gap: var(--space-7); }
+  p { margin-top: var(--space-5); max-width: 40ch; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-5); margin-top: var(--space-6); }
+  ul { font-size: 34px; line-height: 1.2; }
+  @media (min-width: 1100px) {
+    .grid { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-5); }
+    .grid > div { grid-column: span 7; }
+    ul { grid-column: span 5; font-size: 46px; }
+  }
+</style>

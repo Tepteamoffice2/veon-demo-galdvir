@@ -1,0 +1,7 @@
+/* Local fonts only (OFL). Subsets load by unicode-range; the two Cyrillic files are preloaded in Base.astro. */
+@import "@fontsource/arsenal/cyrillic-700.css";
+@import "@fontsource/arsenal/latin-700.css";
+@import "@fontsource-variable/golos-text/index.css";
+/* Fallbacks sized to the web fonts, so the swap does not move the layout. */
+@font-face { font-family: "Arsenal Fallback"; src: local("Arial Bold"), local("Arial"); font-weight: 700; size-adjust: 88%; ascent-override: 106%; descent-override: 36%; line-gap-override: 0%; }
+@font-face { font-family: "Golos Fallback"; src: local("Arial"); font-weight: 400 600; size-adjust: 104%; ascent-override: 91%; descent-override: 24%; line-gap-override: 0%; }

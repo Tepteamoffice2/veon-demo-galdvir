@@ -1,0 +1,20 @@
+---
+// Phone screens: the call to the right office stays at hand after the first screen.
+import { PHONES, tel } from "../data/site";
+---
+<div class="call needs-js" id="callbar" hidden data-general={tel(PHONES.general)}>
+  <div class="choice" id="call-choice" role="group" aria-label="Мукачево: оберіть проєкт" hidden>
+    <a class="btn" href={tel(PHONES.royalTown)}>Royal Town</a>
+    <a class="btn" href={tel(PHONES.centralCity)}>Central City</a>
+  </div>
+  <a class="btn main" id="call-link" href={tel(PHONES.general)}>Подзвонити у відділ продажу</a>
+  <button class="btn main" id="call-ask" type="button" aria-expanded="false" aria-controls="call-choice" hidden>Подзвонити: Мукачево</button>
+</div>
+
+<style>
+  .call { position: fixed; inset: auto 0 0; z-index: var(--z-callbar); padding: var(--space-2) var(--gutter) calc(var(--space-2) + env(safe-area-inset-bottom)); border-top: 1px solid var(--color-text); background: var(--color-bg); }
+  .main { width: 100%; min-height: 48px; }
+  .choice { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); padding-bottom: var(--space-2); }
+  .choice .btn { background: var(--color-accent); color: var(--color-text); min-height: 48px; padding-inline: var(--space-2); }
+  @media (min-width: 700px) { .call { display: none; } }
+</style>

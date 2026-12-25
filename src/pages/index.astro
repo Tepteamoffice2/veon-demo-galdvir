@@ -1,0 +1,48 @@
+---
+import Base from "../layouts/Base.astro";
+import CallBar from "../components/CallBar.astro";
+import Commerce from "../components/Commerce.astro";
+import Company from "../components/Company.astro";
+import Contacts from "../components/Contacts.astro";
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Payment from "../components/Payment.astro";
+import Progress from "../components/Progress.astro";
+import Projects from "../components/Projects.astro";
+import Technology from "../components/Technology.astro";
+import { OFFICES, PHONES, SOCIALS } from "../data/site";
+
+const place = (o: (typeof OFFICES)[number]) => ({ "@type": "PostalAddress", streetAddress: o.address, addressLocality: o.city, addressCountry: "UA" });
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      name: "Галицький двір",
+      legalName: "Приватна фірма «Галицький двір»",
+      identifier: { "@type": "PropertyValue", name: "ЄДРПОУ", value: "22197173" },
+      foundingDate: "1995",
+      telephone: PHONES.general,
+      address: OFFICES.map(place),
+      contactPoint: OFFICES.map((o) => ({ "@type": "ContactPoint", contactType: "sales", name: `${o.city}: ${o.projects}`, telephone: o.phone, email: o.email, availableLanguage: "uk" })),
+      sameAs: [SOCIALS.instagram, SOCIALS.facebook],
+    },
+    { "@type": "WebSite", name: "Галицький двір", inLanguage: "uk" },
+  ],
+};
+---
+<Base lang="uk" title="Квартири від забудовника на Заході України | Галицький двір" description="Новобудови в Мукачеві, Трускавці, Івано-Франківську, Ужгороді та Яремчі. 11 проєктів від забудовника: ціна за м², готовність, термін здачі та телефон відділу.">
+  <script is:inline type="application/ld+json" slot="head" set:html={JSON.stringify(schema)} />
+  <Header slot="header" />
+  <Hero />
+  <Projects />
+  <Progress />
+  <Payment />
+  <Technology />
+  <Company />
+  <Commerce />
+  <Contacts />
+  <Fragment slot="footer"><Footer /><CallBar /></Fragment>
+  <script>import "../scripts/page";</script>
+</Base>

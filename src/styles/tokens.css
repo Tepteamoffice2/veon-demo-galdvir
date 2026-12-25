@@ -1,0 +1,83 @@
+/* Hallmark · shape: eight chapters under one rising level, from cities to sales offices · genre: editorial · theme: custom · job: visit + buy · idea: "every building on the site takes colour exactly as far as it is ready" · vibe: "honest, measured, built, calm, Ukrainian, warm sand"
+ * paper: #F8FCFE cold white · accent: #D4AD85 sand, a declared surface colour (first screen, contacts, the unbuilt share) · display: Arsenal 700 · body: Golos Text · hero: a two-line headline over five flush city facades, each coloured to its readiness · nav: logo, six plain anchors, the number as text, one call button · footer: continues the sand contacts block, logo and slogan left, anchors right · imagery: client photos · signature: renders that build themselves up from the bottom
+ * axes: light/roman-sans/accent-warm · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V4 · weakest: R, eleven cards carry six fields each; frames, shadows and icons were removed so only the level speaks */
+/* Hallmark · waive 23 · posture committed, sand #D4AD85 is a declared surface · sand means "not built yet" and carries the first screen and the contacts by the approved concept */
+/* Hallmark · waive 24b · two nudges: 7px in the level tag, 14px in the material rows · both sizes are fixed by the concept so the tag is 34px high and sits on the level line */
+/* Hallmark · waive 39b · the tall buttons are construction photo thumbnails with a date · a thumbnail of the building site is a picture to pick, not a text control */
+/* Hallmark · waive 44c · custom hero, the headline spans nine columns above the facades · five city facades run the full container width under the headline, not beside it */
+/* Hallmark · waive 83 · all pictures are the client's own buildings, eleven projects are the catalogue · readiness is shown on the picture of each project, so the pictures are the data */
+/* Design tokens. Source of truth: design/concept.md §8.0. */
+:root {
+  --color-bg: #F8FCFE;
+  --color-text: #242428;
+  --color-accent: #D4AD85;
+  --color-accent-ink: #242428;
+  --color-surface: #E3E9EC;
+  --color-muted: #565B62;
+  --color-line: #737981;
+
+  --font-display: "Arsenal", "Arsenal Fallback", sans-serif;
+  --font-body: "Golos Text Variable", "Golos Text", "Golos Fallback", sans-serif;
+
+  --text-h1: 9.2vw;
+  --text-row: 44px;
+  --text-h2: 42px;
+  --text-h3: 22px;
+  --text-num: 28px;
+  --text-body: 16px;
+  --text-small: 15px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 56px;
+  --space-9: 72px;
+  --space-10: 96px;
+  --space-11: 120px;
+
+  --gutter: 16px;
+  --container: 1360px;
+  --block: var(--space-9);
+  --block-tight: var(--space-9);
+  --header-h: 64px;
+  --header-top: 64px;
+  --tap: 44px;
+  --radius: 2px;
+
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur-press: 120ms;
+  --dur-swap: 200ms;
+  --dur-frame: 250ms;
+  --dur-level: 500ms;
+  --dur-rise: 500ms;
+  --dur-hero: 600ms;
+  --step-hero: 0ms;
+
+  --z-raised: 2;
+  --z-note: 20;
+  --z-header: 50;
+  --z-callbar: 60;
+}
+@media (min-width: 700px) {
+  :root { --text-h1: 6.6vw; --text-row: 64px; --text-h2: 52px; --text-h3: 24px; --gutter: 40px; }
+}
+@media (min-width: 1100px) {
+  :root {
+    --text-h1: min(5.35vw, 76px);
+    --text-row: 88px;
+    --text-h2: clamp(52px, 4.45vw, 64px);
+    --text-h3: 26px;
+    --text-body: 17px;
+    --block: var(--space-11);
+    --block-tight: var(--space-10);
+    --header-top: 80px;
+    --dur-rise: 700ms;
+    --dur-hero: 900ms;
+    --step-hero: 80ms;
+  }
+}

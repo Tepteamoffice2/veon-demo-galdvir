@@ -1,0 +1,6 @@
+---
+interface Props { height: number; alt?: string; class?: string; }
+const { height, alt = "", class: cls } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+---
+<img class={cls} src={`${base}logo.svg`} width={Math.round(height * 3.3)} height={height} alt={alt} />

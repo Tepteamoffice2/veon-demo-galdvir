@@ -1,0 +1,49 @@
+---
+import FutureLink from "./FutureLink.astro";
+import Pic from "./Pic.astro";
+import { DONE, LICENSE_URL } from "../data/site";
+---
+<section id="company" class="block company" data-rec="UX-R-09" aria-labelledby="company-h">
+  <div class="container">
+    <div class="head">
+      <h2 id="company-h">Будуємо <span class="nowrap">з 1995 року</span></h2>
+      <div>
+        <p>18 будинків введено в експлуатацію. Ліцензія безстрокова, діє <span class="nowrap">з 10 серпня 2015 року.</span></p>
+        <a class="link" href={LICENSE_URL} target="_blank" rel="noopener">Перевірити в реєстрі<span class="visually-hidden"> (відкриється в новій вкладці)</span></a>
+      </div>
+    </div>
+    <div class="photos">
+      {DONE.map((d) => (
+        <figure>
+          <Pic name={d.image} widths={d.widths} sizes={`${d.w}px`} w={d.w} h={440} alt={`Фото: ${d.caption}`} mobile={{ name: `${d.image}-m`, widths: [360, 720, 1080], sizes: "calc(100vw - 32px)", media: "(max-width: 699px)" }} />
+          <figcaption>{d.caption}</figcaption>
+        </figure>
+      ))}
+    </div>
+    <p class="more">Серед зданих також: ЖК «Хмельницький»; Роксолани, 16; Central Apart House; Володимира Великого, 16; ЖК «Скеля»; Стуса, 30д.</p>
+    <FutureLink id="done">Усі здані будинки</FutureLink>
+  </div>
+</section>
+
+<style>
+  .company { background: var(--color-surface); }
+  h2 { font-size: 52px; }
+  .head { display: grid; gap: var(--space-5); }
+  .photos { display: grid; gap: var(--space-5); margin-top: var(--space-6); }
+  .photos :global(img) { width: 100%; height: 240px; object-fit: cover; }
+  figcaption { margin-top: var(--space-2); font-size: var(--text-small); line-height: 1.35; }
+  .more { margin-top: var(--space-6); max-width: 75ch; }
+  @media (min-width: 700px) {
+    h2 { font-size: min(9vw, 96px); }
+    .photos { grid-template-columns: minmax(0, 552fr) minmax(0, 322fr) minmax(0, 438fr); }
+    .photos :global(img) { height: 320px; }
+  }
+  @media (min-width: 1100px) {
+    h2 { font-size: min(6.7vw, 96px); }
+    .head { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: end; }
+    h2 { grid-column: span 8; white-space: nowrap; }
+    .head div { grid-column: span 4; }
+    .photos { margin-top: var(--space-7); }
+    .photos :global(img) { height: 440px; }
+  }
+</style>

@@ -1,0 +1,76 @@
+---
+import FutureLink from "./FutureLink.astro";
+import Pic from "./Pic.astro";
+import { FRAMES } from "../data/site";
+const last = FRAMES.length - 1;
+---
+<section id="progress" class="block progress" data-rec="UX-R-07,S-R012" aria-labelledby="progress-h">
+  <div class="container grid">
+    <div class="intro">
+      <h2 id="progress-h">Skelya Residence: <span class="phrase">від котловану до вікон</span></h2>
+      <p>Фото з майданчика в Яремчі, <span class="nowrap">листопад 2024&nbsp;–</span> <span class="nowrap">жовтень 2026.</span> Зараз готовність <span class="nowrap">68 %,</span> здача <span class="nowrap">II кв. 2027.</span></p>
+    </div>
+    <div class="stage" id="frames">
+      {FRAMES.map((f, i) => (
+        <div class:list={["frame", i === last && "is-on"]}>
+          <Pic name={`skelya-${f.n}`} widths={[360, 540, 720, 1080]} sizes="(min-width: 1440px) 538px, (min-width: 1100px) 38vw, (min-width: 700px) 538px, calc(100vw - 32px)" w={1080} h={1350} alt={`Фото, ${f.month} ${f.year}: ${f.alt}`} loading={i === last ? "eager" : "lazy"} priority={i === last ? "low" : undefined} />
+        </div>
+      ))}
+    </div>
+    <div class="control">
+      <p class="date display" id="frame-date" aria-live="polite">{FRAMES[last].month} {FRAMES[last].year}</p>
+      <div class="range needs-js">
+        <button class="step" type="button" id="frame-prev" aria-label="Попередній кадр"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 5-7 7 7 7" /></svg></button>
+        <input id="frame-range" type="range" min="1" max={FRAMES.length} step="1" value={FRAMES.length} aria-label="Кадр будівництва" aria-valuetext={`${FRAMES[last].month} ${FRAMES[last].year}`} />
+        <button class="step" type="button" id="frame-next" aria-label="Наступний кадр"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 5 7 7-7 7" /></svg></button>
+      </div>
+      <ul class="thumbs" id="thumbs">
+        {FRAMES.map((f, i) => (
+          <li><button type="button" data-date={`${f.month} ${f.year}`} aria-current={i === last ? "true" : undefined}>
+            <Pic name={`skelya-${f.n}`} widths={[120, 180]} sizes="90px" w={90} h={112} alt="" />
+            <span>{f.month} <span class="year">{f.year}</span></span>
+          </button></li>
+        ))}
+      </ul>
+      <FutureLink id="reports">Усі фотозвіти</FutureLink>
+    </div>
+  </div>
+</section>
+
+<style>
+  .progress { background: var(--color-surface); }
+  .grid { display: grid; gap: var(--space-5); }
+  .intro p { margin-top: var(--space-4); max-width: 52ch; }
+  .stage { position: relative; aspect-ratio: 4 / 5; width: 100%; max-width: 538px; overflow: hidden; background: var(--color-line); }
+  .frame { position: absolute; inset: 0; opacity: 0; visibility: hidden; }
+  .frame :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .frame:global(.is-prev) { opacity: 1; visibility: visible; }
+  .frame:global(.is-on) { z-index: 1; opacity: 1; visibility: visible; }
+  .frame:global(.is-new) { animation: fade-in var(--dur-frame) var(--ease-out); }
+  .date { font-size: var(--text-row); line-height: 1; }
+  .range { display: grid; grid-template-columns: 48px minmax(0, 1fr) 48px; align-items: center; gap: var(--space-3); margin-block: var(--space-4) var(--space-2); max-width: 538px; }
+  .step { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 2px solid var(--color-text); border-radius: var(--radius); background: transparent; }
+  .step:active { transform: translateY(1px); }
+  .step:disabled { border-color: var(--color-line); color: var(--color-muted); cursor: not-allowed; }
+  @media (hover: hover) { .step:not(:disabled):hover { background: var(--color-text); color: var(--color-bg); } }
+  input[type="range"] { width: 100%; height: 48px; margin: 0; accent-color: var(--color-text); cursor: pointer; }
+  .thumbs { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: var(--space-1); margin-top: var(--space-5); }
+  .thumbs button { display: block; width: 100%; padding: 0; border: 0; background: transparent; text-align: left; font-size: 14px; line-height: 1.25; }
+  .thumbs :global(img) { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+  .thumbs button > span { display: block; margin-top: var(--space-2); }
+  .year { display: block; }
+  .thumbs button[aria-current] { font-weight: 600; }
+  .thumbs button[aria-current] :global(img) { outline: 3px solid var(--color-text); outline-offset: -3px; }
+  @media (hover: hover) { .thumbs button:hover > span { text-decoration: underline; text-underline-offset: 3px; } }
+  .control :global(.future-link) { margin-top: var(--space-2); }
+  @media (max-width: 1099px) { :global(.js) .thumbs { display: none; } .thumbs { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: var(--space-4); } }
+  @media (min-width: 1100px) {
+    .grid { grid-template-columns: minmax(0, 538fr) minmax(0, 750fr); grid-template-rows: 1fr auto; column-gap: var(--space-9); row-gap: var(--space-8); }
+    .stage { grid-column: 1; grid-row: 1 / 3; align-self: end; }
+    .intro { grid-column: 2; align-self: end; }
+    .control { grid-column: 2; }
+    .range { display: none; }
+    .control :global(.future-link) { margin-top: var(--space-4); }
+  }
+  @media (min-width: 1100px) and (max-width: 1279px) { .thumbs button { font-size: 13px; } }
+</style>

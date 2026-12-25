@@ -1,0 +1,87 @@
+---
+import Logo from "./Logo.astro";
+import { NAV, PHONES, tel } from "../data/site";
+const offices = [
+  ["Мукачево, Royal Town", PHONES.royalTown],
+  ["Мукачево, Central City", PHONES.centralCity],
+  ["Трускавець", PHONES.truskavets],
+  ["Івано-Франківськ", PHONES.office],
+  ["Яремче, Ужгород", PHONES.general],
+];
+---
+<header class="top" id="top-bar">
+  <div class="bar">
+    <div class="container bar__in">
+      <a class="logo" href="#hero"><Logo height={44} alt="Галицький двір, на початок сторінки" /></a>
+      <nav class="nav" aria-label="Розділи сторінки">
+        {NAV.map(([href, label]) => <a href={href}>{label}</a>)}
+      </nav>
+      <a class="phone" href={tel(PHONES.general)}>{PHONES.general}</a>
+      <a class="btn call" href={tel(PHONES.general)}>Подзвонити</a>
+      <a class="icon" href={tel(PHONES.general)} aria-label="Подзвонити у відділ продажу">
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.8a13 13 0 0 0 5.7 5.7L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z" /></svg>
+      </a>
+      <button class="icon needs-js" id="menu-open" type="button" aria-label="Відкрити меню" aria-haspopup="dialog" aria-expanded="false">
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18" /></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<dialog class="menu" id="menu" aria-label="Меню">
+  <div class="menu__top">
+    <a class="logo" href="#hero"><Logo height={36} alt="Галицький двір, на початок сторінки" /></a>
+    <button class="icon" id="menu-close" type="button" aria-label="Закрити меню">
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="m5 5 14 14M19 5 5 19" /></svg>
+    </button>
+  </div>
+  <nav aria-label="Меню сторінки">
+    {NAV.map(([href, label]) => <a class="menu__item display" href={href}>{label}</a>)}
+  </nav>
+  <ul class="menu__phones">
+    {offices.map(([name, phone]) => <li><span>{name}</span><a class="tel" href={tel(phone)}>{phone}</a></li>)}
+  </ul>
+</dialog>
+
+<style>
+  .top { height: var(--header-top); background: var(--color-accent); }
+  .bar__in { display: flex; align-items: center; height: var(--header-top); gap: var(--space-1); }
+  .logo { display: flex; align-items: center; min-height: var(--tap); margin-right: auto; }
+  .logo :global(img) { height: 36px; width: auto; }
+  .nav, .phone, .call { display: none; }
+  .icon { display: grid; place-items: center; width: var(--tap); height: var(--tap); padding: 0; border: 0; border-radius: var(--radius); background: transparent; }
+  .icon:last-child { margin-right: calc(-1 * var(--space-2)); }
+  .icon:active { transform: translateY(1px); }
+  @media (hover: hover) { .icon:hover { background: var(--color-text); color: var(--color-bg); } }
+
+  .top:global(.is-stuck) .bar { position: fixed; inset: 0 0 auto; z-index: var(--z-header); background: var(--color-bg); border-bottom: 1px solid var(--color-text); }
+  .top:global(.is-stuck) .bar__in { height: calc(var(--header-h) - 1px); }
+
+  .menu { width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0 var(--gutter) var(--space-6); border: 0; background: var(--color-bg); color: var(--color-text); overflow-y: auto; overscroll-behavior: contain; }
+  .menu__top { display: flex; align-items: center; height: 64px; }
+  .menu nav { display: grid; margin-block: var(--space-2) var(--space-4); }
+  .menu__item { display: flex; align-items: center; min-height: 52px; font-size: 30px; line-height: 1.1; text-decoration: none; }
+  .menu__phones { border-top: 1px solid var(--color-text); padding-top: var(--space-3); }
+  .menu__phones li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: var(--space-4); font-size: var(--text-small); }
+
+  @media (min-width: 1100px) {
+    .bar__in { gap: var(--space-4); }
+    .logo :global(img) { height: 40px; }
+    .nav { display: flex; gap: var(--space-4); }
+    .nav a { display: inline-flex; align-items: center; min-height: var(--tap); font-size: 14px; white-space: nowrap; text-decoration: underline transparent; text-underline-offset: 6px; }
+    .nav a:hover { text-decoration-color: currentColor; }
+    .phone { display: inline-flex; align-items: center; min-height: var(--tap); font-size: 16px; font-weight: 600; white-space: nowrap; text-decoration: none; }
+    .phone:hover { text-decoration: underline; text-underline-offset: 6px; }
+    .icon { display: none; }
+  }
+  @media (min-width: 1240px) {
+    .call { display: inline-flex; min-height: var(--tap); padding-inline: var(--space-4); font-size: 16px; }
+  }
+  @media (min-width: 1400px) {
+    .bar__in { gap: var(--space-5); }
+    .logo :global(img) { height: 44px; }
+    .nav { gap: var(--space-5); }
+    .nav a { font-size: var(--text-small); }
+    .call { padding-inline: var(--space-5); }
+  }
+</style>

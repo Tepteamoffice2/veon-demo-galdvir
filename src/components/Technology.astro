@@ -1,0 +1,44 @@
+---
+import FutureLink from "./FutureLink.astro";
+import Pic from "./Pic.astro";
+import { MATERIALS } from "../data/site";
+---
+<section id="technology" class="tech" data-rec="UX-R-09" aria-labelledby="technology-h">
+  <div class="container grid">
+    <div>
+      <h2 id="technology-h">Від вікон до фундаменту</h2>
+      <ul class="rows">
+        {MATERIALS.map(([name, text]) => <li><h3>{name}</h3><p>{text}</p></li>)}
+      </ul>
+    </div>
+    <figure>
+      <div class="photo"><Pic name="skelya-27" widths={[360, 540, 720, 1080]} sizes="(min-width: 1100px) 520px, (min-width: 700px) 538px, calc(100vw - 32px)" w={1080} h={1350} alt="Фото: цегляні стіни, балкони та перші вікна Skelya Residence" /></div>
+      <figcaption>Skelya Residence, червень 2026</figcaption>
+      <FutureLink id="technology">Технологія детально</FutureLink>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .tech { padding-bottom: var(--block); }
+  .grid { display: grid; gap: var(--space-6); }
+  .rows { margin-top: var(--space-6); }
+  .rows li { padding-block: 14px; border-top: 2px solid var(--color-text); }
+  .rows h3 { font-size: 26px; }
+  .rows li:last-child { margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); background: var(--color-accent); }
+  .photo { position: relative; aspect-ratio: 4 / 5; max-width: 538px; background: var(--color-surface); }
+  .photo :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  figcaption { margin-top: var(--space-2); font-size: var(--text-small); line-height: 1.35; }
+  @media (min-width: 700px) {
+    .rows li { display: grid; grid-template-columns: 240px minmax(0, 1fr); align-items: center; min-height: 112px; }
+    .rows h3 { font-size: 34px; }
+  }
+  @media (min-width: 1100px) {
+    .tech { scroll-margin-top: calc(var(--header-h) + var(--space-7)); }
+    .grid { grid-template-columns: minmax(0, 750fr) minmax(0, 538fr); gap: var(--space-9); }
+    .rows { margin-top: 40px; }
+    .rows li:last-child { margin: 0 0 0 calc(-1 * var(--space-5)); padding-inline: var(--space-5); }
+    figure { display: flex; flex-direction: column; align-items: flex-start; }
+    .photo { flex: 1; width: 100%; aspect-ratio: auto; max-width: none; min-height: 560px; }
+  }
+</style>
